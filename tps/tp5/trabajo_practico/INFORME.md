@@ -130,8 +130,7 @@ cada lectura válida consume un byte de la FIFO.
 La transmisión espera espacio en la FIFO TX antes de escribir.
 
 Se incorporó `uart1.c` a `fw/sources.mk` y se agregó el target
-`test_uart_serial` al Makefile raíz para ejecutar el guion
-provisto y comprobar el resultado del simulador.
+`test_uart_serial` al Makefile raíz.
 
 ### Validación
 
@@ -140,7 +139,7 @@ Se ejecutó:
     make test_uart_serial
 
 El bootloader validó el firmware con CRC `0x98`.
-El guion verificó:
+Se verificó:
 
 - Anuncio de arranque mediante `K`.
 - Eco de los 256 valores entre `00` y `FF`.
@@ -222,11 +221,7 @@ El estado final fue `REG_FW_STATUS = 0xFF`.
 
 ![h4](./imagenes/h4.png)
 
-### Decisiones y correcciones
-
-Se corrigió la validación que rechazaba la dirección cero,
-porque `0x00000000` corresponde a memoria de instrucciones
-válida en esta plataforma.
+### Decisiones
 
 La prueba realizada cubre copias entre arreglos en RAM.
 Las transferencias desde dirección física cero y con registros
